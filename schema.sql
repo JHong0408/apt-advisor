@@ -49,6 +49,7 @@ CREATE TABLE IF NOT EXISTS notice_types (
 	house_ty TEXT,
 	area_sqm REAL,
 	price_manwon INTEGER,
+	supply_count INTEGER, -- 그 주택형의 공급세대수(청약홈 SUPLY_HSHLDCO)
 	margin_json TEXT,
 	loan_json TEXT,
 	variant_id TEXT NOT NULL UNIQUE -- `${notice_id}:${house_ty ?? 'unknown'}`

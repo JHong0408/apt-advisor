@@ -154,11 +154,12 @@ async function handleSync(request, env) {
 	for (const t of types) {
 		const variantId = t.variant_id ?? `${noticeId}:${t.house_ty ?? "unknown"}`;
 		await env.DB.prepare(
-			`INSERT INTO notice_types (notice_id, house_ty, area_sqm, price_manwon, margin_json, loan_json, variant_id)
-			 VALUES (?, ?, ?, ?, ?, ?, ?)
+			`INSERT INTO notice_types (notice_id, house_ty, area_sqm, price_manwon, supply_count, margin_json, loan_json, variant_id)
+			 VALUES (?, ?, ?, ?, ?, ?, ?, ?)
 			 ON CONFLICT(variant_id) DO UPDATE SET
 				area_sqm = excluded.area_sqm,
 				price_manwon = excluded.price_manwon,
+				supply_count = excluded.supply_count,
 				margin_json = excluded.margin_json,
 				loan_json = excluded.loan_json`,
 		)
@@ -167,6 +168,7 @@ async function handleSync(request, env) {
 				t.house_ty ?? null,
 				t.area_sqm ?? null,
 				t.price_manwon ?? null,
+				t.supply_count ?? null,
 				JSON.stringify(t.margin ?? null),
 				JSON.stringify(t.loan ?? null),
 				variantId,
@@ -211,7 +213,7 @@ async function handleGetNotices(url, env) {
 	const notices = [];
 	for (const row of rows) {
 		const types = await env.DB.prepare(
-			"SELECT house_ty, area_sqm, price_manwon, margin_json, loan_json FROM notice_types WHERE notice_id = ? ORDER BY area_sqm ASC",
+			"SELECT house_ty, area_sqm, price_manwon, supply_count, margin_json, loan_json FROM notice_types WHERE notice_id = ? ORDER BY area_sqm ASC",
 		)
 			.bind(row.notice_id)
 			.all();
@@ -235,6 +237,7 @@ async function handleGetNotices(url, env) {
 				house_ty: t.house_ty,
 				area_sqm: t.area_sqm,
 				price_manwon: t.price_manwon,
+				supply_count: t.supply_count,
 				margin: t.margin_json ? JSON.parse(t.margin_json) : null,
 				loan: t.loan_json ? JSON.parse(t.loan_json) : null,
 			})),

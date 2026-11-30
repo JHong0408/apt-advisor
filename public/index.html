@@ -134,6 +134,7 @@
 							<td>${escapeHtml(t.house_ty ?? "-")}</td>
 							<td>${t.area_sqm ? escapeHtml(t.area_sqm) + "㎡" : "-"}</td>
 							<td>${formatManwon(t.price_manwon)}</td>
+							<td>${t.supply_count !== null && t.supply_count !== undefined ? escapeHtml(t.supply_count) + "세대" : "-"}</td>
 							<td>${marginCell}</td>
 							<td>${loan ? formatWon(loan.estimated_required_cash) : "-"}</td>
 						</tr>`;
@@ -142,7 +143,7 @@
 
 				return `<table class="type-table">
 					<thead>
-						<tr><th>주택형</th><th>면적</th><th>분양가</th><th>안전마진</th><th>필요현금</th></tr>
+						<tr><th>주택형</th><th>면적</th><th>분양가</th><th>공급세대수</th><th>안전마진</th><th>필요현금</th></tr>
 					</thead>
 					<tbody>${rows}</tbody>
 				</table>`;
